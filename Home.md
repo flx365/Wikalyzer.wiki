@@ -13,3 +13,4 @@ Unsere Textanalyse soll folgende Funktionen enthalten.:
 - "durchschnittliche Satzlänge"
 - "Lesbarkeitsindex (Flesch)"
 - "einfache GUI (mit Avalonia UI)"
+- "Verwendung von WikiDotNet und Wikipedia REST API"
