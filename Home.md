@@ -12,5 +12,4 @@ Unsere Textanalyse soll folgende Funktionen enthalten.:
 - "durchschnittliche Wortlänge"
 - "durchschnittliche Satzlänge"
 - "Lesbarkeitsindex (Flesch)"
-
 - "einfache GUI (mit Avalonia UI)"
