@@ -1,5 +1,3 @@
-# Planung
-
 # Projektübersicht: Wikalyzer – Wikipedia-Analyse mit C#
 
 ## Ziel des Projekts
@@ -27,9 +25,9 @@ Ziel des Projekts ist die Entwicklung einer plattformunabhängigen Anwendung zur
 
 ---
 
-## Team und Aufgabenverteilung
+## Aufgabenverteilung im Team
 
-### Person A
+### Person A 
 - Zugriff auf die Wikipedia REST API (`HttpClient`)
 - Extraktion und Verarbeitung des JSON-Textes (`System.Text.Json`)
 - Entwicklung der Textanalyse-Methoden (Statistik, Listen)
