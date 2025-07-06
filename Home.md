@@ -1,4 +1,4 @@
-# Projektübersicht: Wikalyzer – Wikipedia-Analyse mit C#
+# Projektübersicht: Wikalyzer
 
 ## Ziel des Projekts
 
