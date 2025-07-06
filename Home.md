@@ -9,7 +9,7 @@ Ziel des Projekts ist die Entwicklung einer plattformunabhängigen Anwendung zur
 
 ---
 
-## Hauptfunktionen
+## Features
 
 - Eingabe eines Begriffs zur Artikelsuche
 - Zugriff auf die Wikipedia REST-API (Seitenzusammenfassung)
@@ -20,8 +20,8 @@ Ziel des Projekts ist die Entwicklung einer plattformunabhängigen Anwendung zur
   - Häufigkeitsanalyse (Top-Wörter)
   - Wortvielfalt
 - Fehlerbehandlung bei nicht vorhandenen Artikeln
-- (Optional) Visualisierung der Wortverteilung per Diagramm
-- (Optional) Export der Analyse als `.txt` oder `.json`
+- Visualisierung der Wortverteilung per Diagramm
+- Export der Analyse als `.txt` oder `.json`
 
 ---
 
