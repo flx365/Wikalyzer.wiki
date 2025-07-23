@@ -1,4 +1,4 @@
-## Einführung
+# Einführung
 
 ### Was ist Wikalyzer?
 
@@ -79,4 +79,51 @@ Wikalyzer/
 
 ```
 
-## Installation und Erste Schritte
+# Installation und Erste Schritte
+
+
+### Voraussetzungen
+
+| Komponente       | Beschreibung                                 |
+|------------------|----------------------------------------------|
+| .NET SDK         | **Version 8.0**                              |
+| Git              | Für das Klonen des Repositories (optional)   |
+| OS               | Windows, Linux                               |
+| IDE              | Empfohlen: JetBrains Rider oder VS Code      |
+
+
+> Prüfe die Installation per Konsole:
+>
+> ```bash
+> dotnet --version
+> git --version
+> ```
+
+---
+
+## IDE-Vorbereitung & Avalonia-Unterstützung
+
+### Avalonia in **JetBrains Rider**
+- [Avalonia Extension für Rider installieren](https://plugins.jetbrains.com/plugin/14839-avalonia-support)
+- Öffne das Projekt (`File → Open`) und Rider erkennt `.axaml` automatisch
+- Für XAML-Preview: Tools → Avalonia → Show Preview Window
+- Plattform: **Windows, Linux, macOS**
+
+### Avalonia in **Visual Studio (Windows)**
+
+1. Installiere Visual Studio 2022 oder neuer
+2. Füge das **Avalonia Extension Pack** hinzu:
+   - [Avalonia for Visual Studio](https://marketplace.visualstudio.com/items?itemName=AvaloniaTeam.AvaloniaforVisualStudio)
+3. Öffne die `.sln`-Datei des Projekts
+
+### Avalonia in **Visual Studio Code (Cross-Plattform)**
+
+1. VS Code installieren
+2. C# Dev Kit & Roslyn-Omnisharp:
+   - [C# Extension (by Microsoft)](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csharp)
+3. Avalonia Preview optional über:
+   - [Avalonia for VS Code (community)](https://marketplace.visualstudio.com/items?itemName=AvaloniaTeam.avalonia-vscode)
+
+> Tipp: Für Vorschau `dotnet watch` oder Rider verwenden. Avalonia Preview ist in VS Code eingeschränkt.
+
+---
