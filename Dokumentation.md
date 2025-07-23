@@ -29,7 +29,7 @@ Ziel des Projekts ist die Entwicklung einer plattformunabhängigen Anwendung zur
 - Export der Analyse als .pdf
 
 
-### Tech-Stack – Wikalyzer
+### Tech-Stack 
 
 #### Plattform & Runtime
 - **.NET 8** – Moderne plattformübergreifende Runtime
@@ -79,7 +79,7 @@ Wikalyzer/
 
 ```
 
-# Installation und Erste Schritte
+# Installation
 
 
 ### Voraussetzungen
@@ -127,3 +127,56 @@ Wikalyzer/
 > Tipp: Für Vorschau `dotnet watch` oder Rider verwenden. Avalonia Preview ist in VS Code eingeschränkt.
 
 ---
+
+``` bash
+# Klone das Repository
+git clone .....
+cd Wikalyzer
+
+# Abhängigkeiten wiederherstellen
+dotnet restore
+
+# Anwendung starten
+dotnet run
+
+```
+
+# Erste Schritte
+
+## 🔍 Artikel suchen mit `WikiRestClient`
+
+```csharp
+using Wikalyzer.Services;
+using Wikalyzer.Models;
+
+var client = new WikiRestClient(WikiLanguage.De);
+
+// Führe eine Wikipedia-Suche durch (deutsch, max. 5 Treffer)
+var results = await client.SearchWithThumbnailsAsync("Berlin", limit: 5);
+
+foreach (var article in results)
+{
+    Console.WriteLine($"Titel: {article.Title}");
+    Console.WriteLine($"Zusammenfassung: {article.Summary}");
+    Console.WriteLine($"Vorschaubild: {article.ThumbnailUrl}");
+    Console.WriteLine();
+}
+```
+# 📄 Markdown aus Wikipedia-HTML erzeugen
+
+Diese Methode nutzt die Wikipedia REST-API (`/api/rest_v1/page/html/...`), lädt den HTML-Inhalt eines Artikels und wandelt ihn in sauberes Markdown um.
+
+```csharp
+using Wikalyzer.Services;
+
+var client = new WikiRestClient(WikiLanguage.De);
+
+// Beispielartikel
+string title = "Berlin";
+
+// HTML abrufen und in Markdown umwandeln
+string markdown = await client.GetArticleMarkdownAsync(title);
+
+Console.WriteLine("--- Markdown-Artikel ---");
+
+```
