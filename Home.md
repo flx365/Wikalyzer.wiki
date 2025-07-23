@@ -20,7 +20,6 @@ Ziel des Projekts ist die Entwicklung einer plattformunabhängigen Anwendung zur
   - Häufigkeitsanalyse (Top-Wörter)
   - Wortvielfalt
 - Fehlerbehandlung bei nicht vorhandenen Artikeln
-- Visualisierung der Wortverteilung per Diagramm
 - Export der Analyse als `.txt` oder `.json`
 
 ---
