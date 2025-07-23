@@ -141,9 +141,11 @@ dotnet run
 
 ```
 
-# Erste Schritte
+# Beispielcode
 
-## 🔍 Artikel suchen mit `WikiRestClient`
+### Artikel suchen mit `WikiRestClient`
+Diese Methode verwendet action=query&generator=search der Wikipedia Action-API und liefert Titel, Vorschau und Bild-URL.
+
 
 ```csharp
 using Wikalyzer.Services;
@@ -162,7 +164,7 @@ foreach (var article in results)
     Console.WriteLine();
 }
 ```
-# 📄 Markdown aus Wikipedia-HTML erzeugen
+### Markdown aus Wikipedia-HTML erzeugen
 
 Diese Methode nutzt die Wikipedia REST-API (`/api/rest_v1/page/html/...`), lädt den HTML-Inhalt eines Artikels und wandelt ihn in sauberes Markdown um.
 
@@ -180,3 +182,72 @@ string markdown = await client.GetArticleMarkdownAsync(title);
 Console.WriteLine("--- Markdown-Artikel ---");
 
 ```
+### **Textanalyse mit `TextAnalyzer`**
+
+Diese Komponente verarbeitet einen gegebenen Markdown- oder Klartextartikel und extrahiert lesbare Metriken zur Qualität und Struktur.
+
+```csharp
+using Wikalyzer.Services;
+
+var text = @"
+Berlin ist die Hauptstadt von Deutschland.
+Sie hat über 3 Millionen Einwohner und eine lange Geschichte.
+";
+
+var analyzer = new TextAnalyzer();
+var stats = analyzer.Analyze(text);
+
+// Ausgabe der wichtigsten Werte
+Console.WriteLine($"Wörter: {stats.WordCount}");
+Console.WriteLine($"Sätze: {stats.SentenceCount}");
+Console.WriteLine($"Ø Wortlänge: {stats.AverageWordLength:N1}");
+Console.WriteLine($"Ø Satzlänge: {stats.AverageSentenceLength:N1}");
+Console.WriteLine($"Lesedauer (min): {stats.ReadingTimeMinutes:N2}");
+Console.WriteLine($"Flesch-Wert: {stats.FleschReadingEase:N2}");
+Console.WriteLine($"Wortvielfalt: {stats.LexicalDiversity:N1} %");
+
+Console.WriteLine("\nTop 10 Wörter:");
+foreach (var word in stats.TopWords)
+    Console.WriteLine("- " + word);
+
+```
+# API
+# Wikipedia APIs – Erklärung & Anwendung in Wikalyzer
+
+Wikalyzer nutzt zwei unterschiedliche öffentliche APIs von Wikipedia:
+
+- **Wikipedia REST API** → für Artikel-HTML, Markdown, Vorschau
+- **MediaWiki Action API** → für Artikelsuche, Metadaten, Thumbnails
+
+Beide sind kostenlos nutzbar und erfordern keine Authentifizierung.
+
+---
+
+## 1. Wikipedia REST API (`/api/rest_v1/`)
+
+Die **REST API** ist eine moderne, schnelle Schnittstelle, die hauptsächlich für das Lesen von Wikipedia-Inhalten entwickelt wurde.
+
+### Eigenschaften
+
+| Merkmal             | Beschreibung                                              |
+|---------------------|-----------------------------------------------------------|
+| URL-Basis           | `https://<lang>.wikipedia.org/api/rest_v1/`              |
+| Rückgabeformat      | HTML oder JSON                                            |
+| Authentifizierung   | Nicht erforderlich                                       |
+| Fokus               | Schnelle Anzeige von Artikeln, Vorschau & Inhalte        |
+| Vorteile            | Leichtgewichtig, kein Ballast, strukturiert               |
+
+### Wichtige Endpunkte
+
+| Zweck                    | Pfad-Beispiel                                         |
+|--------------------------|-------------------------------------------------------|
+| Artikelinhalt (HTML)     | `/page/html/Berlin`                                   |
+| Artikelzusammenfassung   | `/page/summary/Berlin`                                |
+
+### Anwendung in Projekt
+
+```csharp
+var client = new WikiRestClient(WikiLanguage.De);
+string html = await client.GetArticleHtmlAsync("Berlin");
+
+
