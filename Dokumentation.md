@@ -24,8 +24,7 @@ Ziel des Projekts ist die Entwicklung einer plattformunabhängigen Anwendung zur
   - Lesedauer
   - Flesch-Wert
   - Längster Satz
-- Übersichtliches Dashboard   
-- Visualisierung der Wortverteilung per Diagramm
+- Übersichtliches Dashboard
 - Export der Analyse als .pdf
 
 
@@ -212,7 +211,7 @@ foreach (var word in stats.TopWords)
 
 ```
 # API
-# Wikipedia APIs – Erklärung & Anwendung in Wikalyzer
+## Wikipedia APIs
 
 Wikalyzer nutzt zwei unterschiedliche öffentliche APIs von Wikipedia:
 
@@ -249,5 +248,53 @@ Die **REST API** ist eine moderne, schnelle Schnittstelle, die hauptsächlich f�
 ```csharp
 var client = new WikiRestClient(WikiLanguage.De);
 string html = await client.GetArticleHtmlAsync("Berlin");
+```
+---
+## MediaWiki Action API
 
+Die **MediaWiki Action API** ist eine klassische, aber leistungsstarke Schnittstelle zur Wikipedia. Sie bietet extrem flexible Möglichkeiten für **Artikelsuche**, **Metadatenabfragen**, **Bildinformationen** und sogar **Bearbeitungen durch angemeldete Nutzer (z. B. Bots)**.
+
+Wikalyzer nutzt diese API insbesondere zur **Artikelsuche mit Vorschaubild und Kurztext**.
+
+---
+
+### Überblick
+
+| Merkmal             | Beschreibung                                                    |
+|---------------------|------------------------------------------------------------------|
+| API-Typ             | HTTP GET/POST                                                   |
+| URL-Basis           | `https://<lang>.wikipedia.org/w/api.php`                        |
+| Formate             | JSON, XML, PHP, YAML (Standard: JSON)                           |
+| Authentifizierung   | Optional – für Schreibaktionen notwendig                        |
+| Fokus               | Suche, Inhaltsabfrage, Metadaten, Benutzer- und Dateiverwaltung |
+| Nutzung in Wikalyzer| Für `SearchWithThumbnailsAsync()` in `WikiRestClient.cs`        |
+
+---
+
+### Artikelsuche im Projekt 
+
+Wikalyzer nutzt die API, um passende Artikel zum Suchbegriff zu finden – inklusive:
+- Artikel-Titel
+- Einführungstext („Summary“)
+- Vorschaubild (falls verfügbar)
+
+Diese Daten werden direkt in der UI angezeigt.
+
+---
+
+### API-Aufruf (Beispiel: Suche nach „Berlin“)
+
+```http
+GET https://de.wikipedia.org/w/api.php?action=query
+  &format=json
+  &generator=search
+  &gsrsearch=Berlin
+  &gsrlimit=5
+  &gsrnamespace=0
+  &prop=extracts|pageimages|imageinfo
+  &exintro=1
+  &explaintext=1
+  &piprop=thumbnail|original
+  &pithumbsize=150
+  &iiprop=url
 
