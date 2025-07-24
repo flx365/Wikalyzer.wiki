@@ -235,7 +235,7 @@ dotnet run
    - Öffnet ein neues Fenster mit dem vollständigen Wikipedia‑Artikel.
    - Führt direkt eine Lesbarkeits‑ und Wort‑Statistik durch.
 
-> Hinweis: Solange die Suche läuft, zeigt die App einen Ladebalken an und deaktiviert den **Suchen**‑Button, um weitere Eingaben zu verhindern.
+> Hinweis: Solange die Suche läuft deaktiviert die App den **Suchen**‑Button, um weitere Eingaben zu verhindern.
 
 # Offline‑Analyse Ansicht
 
