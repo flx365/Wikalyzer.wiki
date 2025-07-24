@@ -39,7 +39,6 @@ Ziel des Projekts ist die Entwicklung einer plattformunabhängigen Anwendung zur
 - Anzeige der Analyseergebnisse in der Oberfläche
 - Erstellung Dashboard UI
 - Integration Diagramm (LiveCharts/OxyPlot) im Dashboard
-- 
 
 ---
 
