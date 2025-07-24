@@ -25,21 +25,25 @@ Ziel des Projekts ist die Entwicklung einer plattformunabhängigen Anwendung zur
 
 ## Aufgabenverteilung im Team
 
-### Person A 
+### flx365 
+- GUI-Erstellung mit Avalonia UI
+- Benutzerinteraktion (Eingabe, Buttons, Ergebnisanzeige)
 - Zugriff auf die Wikipedia REST API (`HttpClient`)
-- Extraktion und Verarbeitung des JSON-Textes (`System.Text.Json`)
 - Entwicklung der Textanalyse-Methoden (Statistik, Listen)
-- Bereinigung und Vorverarbeitung des Textes (Regex)
+- Bereinigung und Vorverarbeitung des Textes
+- Erstellung Seitennavigation
 
-### Person B
+### DorGammler
 - GUI-Erstellung mit Avalonia UI
 - Benutzerinteraktion (Eingabe, Buttons, Ergebnisanzeige)
 - Anzeige der Analyseergebnisse in der Oberfläche
-- Integration einfacher Diagramme (LiveCharts/OxyPlot)
+- Erstellung Dashboard UI
+- Integration Diagramm (LiveCharts/OxyPlot) im Dashboard
+- 
 
 ---
 
-## vorraussichtlich verwendete Bibliotheken
+## verwendete Bibliotheken
 
 ```csharp
 using System.Net.Http;                    // API-Zugriffe
@@ -49,5 +53,11 @@ using System.Collections.Generic;         // Datenstrukturen (Listen, Dictionary
 using System.Linq;                        // Analyse und Aggregation
 using Avalonia;                           // GUI (Avalonia UI Framework)
 using Avalonia.Controls;                  // Oberflächenelemente
-using LiveChartsCore;                     // (Optional) Diagramme
-using System.IO;                          // (Optional) Export
+using CommunityToolkit.Mvvm.ComponentModel;
+using Avalonia.Data.Converters;
+using System.Globalization;
+using Avalonia.Media.Imaging;
+using System.IO;
+using System.Text.Json;
+using Markdig;
+using HtmlAgilityPack;
