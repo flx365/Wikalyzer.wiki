@@ -25,7 +25,6 @@ Ziel des Projekts ist die Entwicklung einer plattformunabhängigen Anwendung zur
   - Flesch-Wert
   - Längster Satz
 - Übersichtliches Dashboard
-- Export der Analyse als .pdf
 
 
 ### Tech-Stack 
