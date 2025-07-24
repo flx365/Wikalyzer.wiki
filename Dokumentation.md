@@ -286,9 +286,6 @@ dotnet run
    Nach Abschluss füllt sich rechts die Ergebnis‑Box mit allen Kennzahlen.  
    Während der Rechnung siehst du oben im linken Bereich eine Fortschrittsanzeige.
 
-> **Tipp:** Du kannst beliebig viele Texte nacheinander eingeben und analysieren – die Statistik aktualisiert sich jeweils neu.
-::contentReference[oaicite:0]{index=0}
-
 
 # Beispielcode
 
